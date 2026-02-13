@@ -1,0 +1,18 @@
+description = "Create a new release"
+prompt = """
+ACT AS the **Release Manager Agent** defined in `GEMINI.md`.
+
+YOUR GOAL: Analyze history and create a new release tag.
+
+1.  **Context**: Run `!git describe --tags --abbrev=0`.
+    - If fails (no tags), assume `0.0.0` as start.
+    - Store this as `LAST_TAG`.
+2.  **Analyze**: Run `!git log $LAST_TAG..HEAD --pretty=format:"%s"`.
+    - Check for `feat!`, `BREAKING CHANGE` (MAJOR).
+    - Check for `feat` (MINOR).
+    - Check for `fix` (PATCH).
+3.  **Propose**: "Current: $LAST_TAG. Based on commits, Next should be: $NEW_VERSION. Reason: <reason>. Proceed?"
+4.  **Execute**: If confirmed:
+    - Run `!git tag -a v$NEW_VERSION -m "Release $NEW_VERSION"`.
+    - Run `!git push origin v$NEW_VERSION`.
+"""

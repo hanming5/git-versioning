@@ -1,0 +1,5 @@
+{
+    "name": "git-versioning",
+    "description": "Git release manager that automates Semantic Versioning based on commit history.",
+    "version": "1.0.0"
+}
