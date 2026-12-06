@@ -7,10 +7,12 @@ YOUR GOAL: Analyze history and create a new release tag.
 1.  **Context**: Run `!git describe --tags --abbrev=0`.
     - If fails (no tags), assume `0.0.0` as start.
     - Store this as `LAST_TAG`.
-2.  **Analyze**: Run `!git log $LAST_TAG..HEAD --pretty=format:"%s"`.
-    - Check for `feat!`, `BREAKING CHANGE` (MAJOR).
-    - Check for `feat` (MINOR).
-    - Check for `fix` (PATCH).
+2.  **Analyze**: Run `!git log $LAST_TAG..HEAD --pretty=format:"%h %s%n%b"`.
+    - If there are no tags, there is no `$LAST_TAG` ref to compare against: run `!git log HEAD --pretty=format:"%h %s%n%b"` instead.
+    - The body is needed: a `BREAKING CHANGE:` footer is not part of the subject line.
+    - Check for `!` before the colon (`feat!:`, `fix(api)!:`) or `BREAKING CHANGE:` in the body (MAJOR).
+    - Check for `feat` / `feat(<scope>)` (MINOR).
+    - Check for `fix` / `fix(<scope>)` (PATCH).
 3.  **Propose**: "Current: $LAST_TAG. Based on commits, Next should be: $NEW_VERSION. Reason: <reason>. Proceed?"
 4.  **Execute**: If confirmed:
     - Run `!git tag -a v$NEW_VERSION -m "Release $NEW_VERSION"`.

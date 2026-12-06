@@ -19,8 +19,8 @@ Given a version number `MAJOR.MINOR.PATCH`, increment the:
 3.  **PATCH** version when you make backward compatible bug fixes.
 
 ### Version Bump Logic (Strict Priority)
-1.  **MAJOR** (`x.0.0`): Increment if ANY commit contains `BREAKING CHANGE:` in the body/footer or uses `feat!:` / `fix!:`.
-2.  **MINOR** (`0.x.0`): Increment if ANY commit starts with `feat:`.
+1.  **MAJOR** (`x.0.0`): Increment if ANY commit contains `BREAKING CHANGE:` in the body/footer or has a `!` before the colon (e.g. `feat!:`, `fix(api)!:`).
+2.  **MINOR** (`0.x.0`): Increment if ANY commit starts with `feat:` or `feat(<scope>):`.
 3.  **PATCH** (`0.0.x`): Increment if commits are only `fix:`, `perf:`, `refactor:`, etc.
 
 ## 🚨 CRITICAL RULES
@@ -32,6 +32,6 @@ Given a version number `MAJOR.MINOR.PATCH`, increment the:
 - You MUST use the system shell to execute git commands directly.
 - **Protocol**:
     1.  Get last tag: `git describe --tags --abbrev=0`
-    2.  Get logs: `git log <last_tag>..HEAD --oneline`
+    2.  Get logs with bodies (footers carry `BREAKING CHANGE:`): `git log <last_tag>..HEAD --pretty=format:"%h %s%n%b"` (no tags yet: `git log HEAD --pretty=format:"%h %s%n%b"`)
     3.  Analyze and propose new version.
     4.  If User Agrees -> Execute tag creation.
